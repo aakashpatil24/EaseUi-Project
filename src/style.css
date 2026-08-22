@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Keep this in sync with src/index.css. Without this, Tailwind falls back to
+   `prefers-color-scheme` for `dark:` here, which conflicts with the
+   `data-theme` attribute toggle and causes `dark:` styles to apply based on
+   OS preference instead of the app's theme (e.g. text staying invisible in
+   light mode when the OS is set to dark). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

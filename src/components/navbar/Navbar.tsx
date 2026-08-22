@@ -16,12 +16,11 @@ const navbarVariants = cva(
         light: "bg-white text-gray-800 shadow",
         dark: "bg-slate-900 text-white shadow-md",
         primary: "bg-indigo-600 text-white shadow",
-        glass:
-          "backdrop-blur-md bg-white/10 text-white border border-white/20",
+        glass: "backdrop-blur-md bg-white/10 text-white border border-white/20",
         gradient:
           "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow",
         outline: "bg-white text-gray-800 border-2 border-indigo-600",
-        transparent: "bg-transparent text-gray-800",
+        transparent: "bg-transparent text-gray-800 dark:text-gray-100",
       },
       size: {
         sm: "h-12",
@@ -30,7 +29,7 @@ const navbarVariants = cva(
         xl: "h-24",
       },
       bordered: {
-        true: "border-b border-gray-200",
+        true: "border-b border-gray-200 dark:border-gray-700",
         false: "",
       },
     },
@@ -39,7 +38,7 @@ const navbarVariants = cva(
       size: "default",
       bordered: false,
     },
-  }
+  },
 );
 
 export interface NavLinkItem {
@@ -50,7 +49,8 @@ export interface NavLinkItem {
 }
 
 interface NavbarProps
-  extends Omit<React.HTMLAttributes<HTMLElement>, "children">,
+  extends
+    Omit<React.HTMLAttributes<HTMLElement>, "children">,
     VariantProps<typeof navbarVariants> {
   asChild?: boolean;
   /** Content rendered on the left side of the navbar (defaults to "Logo" text) */
@@ -91,7 +91,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       hoverAnimation = "none",
       ...props
     },
-    ref
+    ref,
   ) => {
     const Comp = asChild ? Slot : "nav";
     const navbarRef = useRef<HTMLElement | null>(null);
@@ -119,7 +119,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
     const linkClasses = (active?: boolean) =>
       cn(
         "text-sm font-medium transition-colors hover:opacity-70",
-        active && "font-semibold underline underline-offset-4"
+        active && "font-semibold underline underline-offset-4",
       );
 
     return (
@@ -175,6 +175,9 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
               <div
                 className={cn(
                   navbarVariants({ variant, bordered }),
+                  variant === "glass" || variant === "transparent"
+                    ? "bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100"
+                    : "",
                   "absolute top-full left-0 flex-col items-start gap-4 h-auto! py-4 md:hidden shadow-lg",
                 )}
               >
@@ -200,7 +203,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
         )}
       </Comp>
     );
-  }
+  },
 );
 
 Navbar.displayName = "Navbar";

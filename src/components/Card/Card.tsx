@@ -13,7 +13,7 @@ const cardVariants = cva(
         light: "bg-white text-gray-800 shadow-lg hover:shadow-xl",
         dark: "bg-slate-800 text-white shadow-md hover:shadow-lg",
         outline:
-          "border border-gray-300 bg-transparent text-gray-800 dark:border-gray-700",
+          "border border-gray-300 bg-transparent text-gray-800 dark:border-gray-600 dark:text-gray-100",
       },
       // hoverEffect: {
       //   none: "",
@@ -32,7 +32,7 @@ const cardVariants = cva(
       variant: "light",
       size: "md",
     },
-  }
+  },
 );
 
 interface CardProps
@@ -63,9 +63,13 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       footer,
       animate = true,
       hoverAnimation = "none",
+      onMouseEnter,
+      onMouseLeave,
+      onMouseDown,
+      onMouseUp,
       ...props
     },
-    ref
+    ref,
   ) => {
     const Comp = asChild ? Slot : "div";
     const cardRef = useRef<HTMLDivElement | null>(null);
@@ -89,25 +93,33 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
     //   });
     // };
 
-    const handleMouseEnter = () => {
+    const handleMouseEnter = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseEnter?.(event);
+      if (!animate || event.defaultPrevented) return;
       const el = cardRef.current;
       if (!el) return;
       hoverAnimations[hoverAnimation]?.(el);
     };
 
-    const handleMouseLeave = () => {
+    const handleMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseLeave?.(event);
+      if (!animate || event.defaultPrevented) return;
       const el = cardRef.current;
       if (!el) return;
       hoverAnimations.reset(el);
     };
 
-    const handleMouseDown = () => {
+    const handleMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseDown?.(event);
+      if (!animate || event.defaultPrevented) return;
       const el = cardRef.current;
       if (!el) return;
       gsap.to(el, { scale: 0.95, duration: 0.1, ease: "power1.inOut" });
     };
 
-    const handleMouseUp = () => {
+    const handleMouseUp = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseUp?.(event);
+      if (!animate || event.defaultPrevented) return;
       const el = cardRef.current;
       if (!el) return;
       gsap.to(el, { scale: 1.05, duration: 0.1, ease: "back.out(2)" });
@@ -117,8 +129,8 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       ratio === "16:9"
         ? "aspect-video"
         : ratio === "4:3"
-        ? "aspect-[4/3]"
-        : "aspect-square";
+          ? "aspect-[4/3]"
+          : "aspect-square";
 
     return (
       <Comp
@@ -150,16 +162,14 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
           <h3 className="font-semibold text-lg mb-2 text-inherit">{title}</h3>
         )}
 
-        {description && (
-          <p className="mb-4 text-inherit">{description}</p>
-        )}
+        {description && <p className="mb-4 text-inherit">{description}</p>}
 
         {children}
 
         {footer && <div className="mt-4">{footer}</div>}
       </Comp>
     );
-  }
+  },
 );
 
 Card.displayName = "Card";

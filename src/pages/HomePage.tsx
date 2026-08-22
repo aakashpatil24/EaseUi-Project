@@ -1,8 +1,4 @@
-
-
-type Props = {};
-
-const HomePage = ({}: Props) => {
+const HomePage = () => {
   return <div>HomePage</div>;
 };
 

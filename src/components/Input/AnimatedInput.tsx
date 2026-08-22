@@ -52,7 +52,7 @@ export const AnimatedInput = React.forwardRef<HTMLInputElement, InputProps>(
         ref={(node) => {
           elRef.current = node;
           if (typeof ref === "function") ref(node);
-          else if (ref) (ref as any).current = node;
+          else if (ref) ref.current = node;
         }}
         {...props}
         className={className}

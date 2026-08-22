@@ -172,7 +172,7 @@ import { Button } from "@/components/Button/Button";
         >
           Navbar
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-gray-400">
           A responsive navigation bar with multiple style variants, a
           configurable logo/links/actions layout, a built-in mobile menu, and
           GSAP-powered animations.
@@ -190,7 +190,7 @@ import { Button } from "@/components/Button/Button";
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Variants</h2>
-        <p className="text-gray-600">
+        <p className="text-gray-600 dark:text-gray-400">
           The <code>variant</code> prop controls the navbar's visual style.
           Seven variants are available: <code>light</code>, <code>dark</code>,{" "}
           <code>primary</code>, <code>gradient</code>, <code>glass</code>,{" "}
@@ -201,7 +201,7 @@ import { Button } from "@/components/Button/Button";
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Dark</h3>
-              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 variant="dark"
               </code>
             </div>
@@ -228,7 +228,7 @@ import { Button } from "@/components/Button/Button";
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Primary</h3>
-              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 variant="primary"
               </code>
             </div>
@@ -251,7 +251,7 @@ import { Button } from "@/components/Button/Button";
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Gradient</h3>
-              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 variant="gradient"
               </code>
             </div>
@@ -274,7 +274,7 @@ import { Button } from "@/components/Button/Button";
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Glass</h3>
-              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 variant="glass"
               </code>
             </div>
@@ -288,7 +288,7 @@ import { Button } from "@/components/Button/Button";
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Outline</h3>
-              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+              <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 variant="outline"
               </code>
             </div>
@@ -303,14 +303,14 @@ import { Button } from "@/components/Button/Button";
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Sticky</h2>
-        <p className="text-gray-600">
+        <p className="text-gray-600 dark:text-gray-400">
           Set <code>sticky</code> to keep the navbar pinned to the top of its
           scroll container.
         </p>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-semibold">Sticky + Bordered</h3>
-            <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+            <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
               sticky bordered
             </code>
           </div>
@@ -324,14 +324,14 @@ import { Button } from "@/components/Button/Button";
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Custom Content</h2>
-        <p className="text-gray-600">
+        <p className="text-gray-600 dark:text-gray-400">
           Pass <code>children</code> to fully replace the default
           logo/links/actions layout with your own markup.
         </p>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-semibold">Custom children</h3>
-            <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+            <code className="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
               children
             </code>
           </div>
