@@ -1,23 +1,23 @@
-# Dev Ease UI
+# Ease UI
 
 A typed React component library with accessible controls, theme-aware variants, and a Vite-powered documentation application.
 
 ## Installation
 
 ```sh
-npm install dev-ease-ui
+npm install ease-ui
 ```
 
 Import the generated stylesheet once in the consuming application:
 
 ```ts
-import "dev-ease-ui/style.css";
+import "ease-ui/style.css";
 ```
 
 Then import components from the package root:
 
 ```tsx
-import { Button, DatePicker, Select, Slider } from "dev-ease-ui";
+import { Button, DatePicker, Select, Slider } from "ease-ui";
 
 export function Example() {
   return <Button variant="primary">Continue</Button>;
