@@ -4,7 +4,7 @@
   "description": "A modern React UI library by Devendra Dhote",
   "author": "Devendra Dhote",
   "license": "MIT",
-  "main": "dist/easeui.umd.js",
+  "main": "dist/easeui.umd.cjs",
   "module": "dist/easeui.es.js",
   "types": "dist/types/index.d.ts",
   "files": [
@@ -13,15 +13,22 @@
   "type": "module",
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/easeui.es.js",
-      "require": "./dist/easeui.umd.js"
+      "require": "./dist/easeui.umd.cjs"
     },
     "./style.css": "./dist/index.css"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build && tsc -p tsconfig.lib.json",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm run build"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -29,22 +36,28 @@
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
-    "@reduxjs/toolkit": "^2.9.2",
-    "@tailwindcss/vite": "^4.1.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gsap": "^3.13.0",
     "lucide-react": "^0.544.0",
-    "react-redux": "^9.2.0",
-    "react-router": "^7.9.5",
-    "tailwind-merge": "^3.3.1",
-    "tailwindcss": "^4.1.16"
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@reduxjs/toolkit": "^2.9.2",
+    "@tailwindcss/vite": "^4.1.16",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.3",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.22",
+    "globals": "^16.4.0",
+    "react-redux": "^9.2.0",
+    "react-router": "^7.9.5",
+    "tailwindcss": "^4.1.16",
     "typescript": "~5.8.3",
+    "typescript-eslint": "^8.45.0",
     "vite": "^7.1.7"
   }
 }

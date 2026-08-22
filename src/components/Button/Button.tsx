@@ -3,15 +3,15 @@ import React, { useEffect, useRef } from "react";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { cn } from "@/libs/utils";
-// import gsap from "gsap";
+import gsap from "gsap";
 import { entranceAnimations } from "@/libs/animations/entranceAnimation";
 import { hoverAnimations } from "@/libs/animations/hoverAnimation";
 
-interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+export interface ButtonProps
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
-  onClick?: () => void;
   animation?: keyof typeof entranceAnimations;
   hoverAnimation?: keyof typeof hoverAnimations;
 }
@@ -26,10 +26,11 @@ const buttonVariants = cva(
         secondary: "bg-indigo-500 hover:bg-indigo-700 text-white",
         destructive: "bg-red-700 text-white hover:bg-red-900",
         ok: "bg-green-500 hover:bg-green-700",
-        ghost: "bg-gray-50 hover:bg-gray-100 text-gray-700",
-        link: "bg-transparent hover:bg-transparent text-indigo-600",
+        ghost:
+          "bg-gray-50 hover:bg-gray-100 text-gray-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-gray-200",
+        link: "bg-transparent hover:bg-transparent text-indigo-600 dark:text-indigo-400",
         outline:
-          "bg-transparent hover:bg-gray-100 text-gray-700 border border-gray-300",
+          "bg-transparent hover:bg-gray-100 text-gray-700 border border-gray-300 dark:text-gray-200 dark:border-gray-600 dark:hover:bg-gray-800",
       },
       size: {
         default: "px-9 py-3",
@@ -45,7 +46,7 @@ const buttonVariants = cva(
       variant: "primary",
       size: "default",
     },
-  }
+  },
 );
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -57,9 +58,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       animation = "fadeIn",
       hoverAnimation = "jiggle",
+      onMouseEnter,
+      onMouseLeave,
+      onMouseDown,
+      onMouseUp,
       ...props
     },
-    ref
+    ref,
   ) => {
     const Comp = asChild ? Slot : "button";
 
@@ -71,13 +76,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       entranceAnimations[animation]?.(el);
     }, [animation]);
 
-    const handleMouseEnter = () => {
+    const handleMouseEnter = (event: React.MouseEvent<HTMLButtonElement>) => {
+      onMouseEnter?.(event);
+      if (event.defaultPrevented) return;
       const el = buttonRef.current;
       if (!el) return;
       hoverAnimations[hoverAnimation]?.(el);
     };
 
-    const handleMouseLeave = () => {
+    const handleMouseLeave = (event: React.MouseEvent<HTMLButtonElement>) => {
+      onMouseLeave?.(event);
+      if (event.defaultPrevented) return;
       gsap.to(buttonRef.current, {
         scale: 1,
         rotation: 0,
@@ -86,11 +95,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       });
     };
 
-    const handleMouseDown = () => {
+    const handleMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
+      onMouseDown?.(event);
+      if (event.defaultPrevented) return;
       gsap.to(buttonRef.current, { scale: 0.92, duration: 0.1 });
     };
 
-    const handleMouseUp = () => {
+    const handleMouseUp = (event: React.MouseEvent<HTMLButtonElement>) => {
+      onMouseUp?.(event);
+      if (event.defaultPrevented) return;
       gsap.to(buttonRef.current, {
         scale: 1.05,
         duration: 0.15,
@@ -115,7 +128,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 export { Button, buttonVariants };

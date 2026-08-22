@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+/* Tailwind v4 uses `prefers-color-scheme` for `dark:` by default. This app
+   toggles dark mode via a `data-theme="dark"` attribute on <html> (see
+   ThemeSlice.tsx), so we re-point the `dark:` variant at that attribute
+   instead of the OS preference. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --bg-color: #ffffff;
   --text-color: #000000;

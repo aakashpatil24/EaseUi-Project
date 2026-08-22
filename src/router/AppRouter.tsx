@@ -7,10 +7,16 @@ import CardPage from "@/pages/components/CardPage";
 import ModalPage from "@/pages/components/ModalPage";
 import InputPage from "@/pages/components/InputPage";
 import NavbarPage from "@/pages/components/NavbarPage";
+import CarouselPage from "@/pages/components/CarouselPage";
+import TooltipPage from "@/pages/components/TooltipPage";
+import LayoutPage from "@/pages/components/LayoutPage";
+import DatePickerPage from "@/pages/components/DatePickerPage";
+import TextFieldPage from "@/pages/components/TextFieldPage";
+import SelectPage from "@/pages/components/SelectPage";
+import TogglePage from "@/pages/components/TogglePage";
+import SliderPage from "@/pages/components/SliderPage";
 
-type Props = {};
-
-const AppRouter = ({}: Props) => {
+const AppRouter = () => {
   const router = createBrowserRouter([
     {
       path: "/",
@@ -41,8 +47,40 @@ const AppRouter = ({}: Props) => {
               element: <InputPage />,
             },
             {
+              path: "textfield",
+              element: <TextFieldPage />,
+            },
+            {
+              path: "select",
+              element: <SelectPage />,
+            },
+            {
+              path: "toggle",
+              element: <TogglePage />,
+            },
+            {
+              path: "slider",
+              element: <SliderPage />,
+            },
+            {
               path: "navbar",
               element: <NavbarPage />,
+            },
+            {
+              path: "carousel",
+              element: <CarouselPage />,
+            },
+            {
+              path: "tooltip",
+              element: <TooltipPage />,
+            },
+            {
+              path: "layout",
+              element: <LayoutPage />,
+            },
+            {
+              path: "datepicker",
+              element: <DatePickerPage />,
             },
           ],
         },

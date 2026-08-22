@@ -11,10 +11,13 @@ export default defineConfig({
     },
   },
   build: {
+    copyPublicDir: false,
     lib: {
       entry: path.resolve(__dirname, "src/index.ts"),
       name: "EaseUI",
-      fileName: (format) => `easeui.${format}.js`,
+      cssFileName: "index",
+      fileName: (format) =>
+        format === "umd" ? "easeui.umd.cjs" : `easeui.${format}.js`,
     },
     cssCodeSplit: true,
     rollupOptions: {

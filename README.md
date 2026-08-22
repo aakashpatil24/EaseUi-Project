@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# Dev Ease UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A typed React component library with accessible controls, theme-aware variants, and a Vite-powered documentation application.
 
-Currently, two official plugins are available:
+## Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm install dev-ease-ui
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Import the generated stylesheet once in the consuming application:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```ts
+import "dev-ease-ui/style.css";
 ```
+
+Then import components from the package root:
+
+```tsx
+import { Button, DatePicker, Select, Slider } from "dev-ease-ui";
+
+export function Example() {
+  return <Button variant="primary">Continue</Button>;
+}
+```
+
+React and React DOM 18 or newer are required peer dependencies.
+
+## Components
+
+The package exports buttons, cards, modals, input controls, navigation, carousel, tooltip, layout primitives, date picker, text field, select/multi-select, toggles, toggle groups, and sliders.
+
+## Theme
+
+Dark styles follow a `data-theme` attribute on the document root:
+
+```ts
+document.documentElement.dataset.theme = "dark";
+```
+
+Use `"light"` to return to the light theme.
+
+## Development
+
+- `npm run dev` starts the documentation app.
+- `npm run typecheck` checks the application and component source.
+- `npm run lint` runs ESLint.
+- `npm run build` creates ESM, UMD/CommonJS-compatible, CSS, and declaration artifacts.
+- `npm run check` runs all validation steps.
+
+## License
+
+MIT
